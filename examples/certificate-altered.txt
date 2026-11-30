@@ -1,0 +1,7 @@
+SYNTHETIC TRAINING CERTIFICATE
+Reference: DEMO-2026-001
+Training provider: Example Training Lab
+Participant: Demonstration Learner
+Course: Advanced Blockchain Fundamentals
+Completion date: 2026-11-24
+This file contains fictional demonstration data only.

@@ -1,0 +1,8 @@
+{
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "publicAddress": "0x9efDab826680D081d0bF2361b0Aec49876F9f150",
+  "balanceCheckedAt": "2026-11-30T10:04:38.361Z",
+  "balanceTestETH": "0.0507",
+  "status": "Test ETH received; signed deployment pending"
+}

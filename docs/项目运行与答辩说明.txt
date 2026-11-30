@@ -1,0 +1,98 @@
+CSIT5760 个人项目运行与答辩说明
+Liao Chuyue / 21208162
+
+一、当前完成情况
+
+主题：Blockchain Based Certificate Verification with Revocation and Expiry。
+已完成 Solidity 合约、36 项本地测试、原件/篡改/撤销演示、Slither 分析、人工安全分析、部署工具及模板报告。
+Sepolia 公链部署、真实交易和 Etherscan 源码验证均已完成。正式文件为 report.docx、report.pdf 和 submission/21208162_Liao_Chuyue_CSIT5760_FinalProject.zip。旧 Prepared 文件是历史准备版，不是本次提交文件。
+公链地址：0xecddc5366678c0bc727ca83637d1e8ea65339927
+源码页面：https://sepolia.etherscan.io/address/0xecddc5366678c0bc727ca83637d1e8ea65339927#code
+证书 1 已完成发行、原件/篡改验证和撤销，历史区块证据在 deployment/sepolia-public-evidence.json。
+项目实际执行证据有真实时间，不把 11 月 30 日的结果写成 11 月 26 日。
+
+二、运行本地项目
+
+在 PowerShell 中进入项目：
+cd C:\Users\Catherine\Documents\VScode\blockchain\IP\csit5760-certificate-registry
+npm ci
+npm run build
+npm test
+npm run typecheck
+npm run evidence
+
+预期：测试 36 pass、0 fail；原件 true、改动文件 false、撤销后原件 false。
+evidence/test-results.json 和 test-cases.csv 保存每项测试的前置条件、步骤、预期、实际与结果。
+本地地址 0x5fb... 是模拟链地址；不要拿它填写 Sepolia 部署表。
+
+三、创建测试钱包
+
+1. 在 Chrome 或 Edge 访问 https://metamask.com/download ，从官方入口安装扩展。
+2. 打开扩展，选择创建新钱包（Create a new wallet），自己设置密码并完成备份。
+3. 助记词、密码和私钥只由你保管，不写入项目、不截图提交，也不发给任何人。
+4. 在网络选择器启用 Show test networks，选择 Ethereum Sepolia。
+5. 点击账户复制公开地址，格式为 0x 后 40 位十六进制字符。
+6. 将该地址输入 https://sepolia-faucet.pk910.de/ 按页面要求领取免费测试 ETH。领取可能需要挖矿等待、验证码或其他当前页面步骤。
+7. 到 MetaMask 的 Sepolia 账户确认余额。水龙头网址本身不是钱包，也不表示已收到测试 ETH。
+
+不需要购买真实 ETH。本项目部署与演示使用免费的 Sepolia 测试 ETH。
+官方帮助：https://support.metamask.com/start/creating-a-new-wallet
+测试网络：https://support.metamask.com/configure/networks/how-to-view-testnets-in-metamask
+
+四、用 MetaMask 部署，无需导出私钥
+
+在项目目录运行：npm run wallet
+在装有 MetaMask 的浏览器访问：http://127.0.0.1:8787
+
+依次点击并亲自确认每笔交易：
+1. Connect MetaMask：连接测试账户，切换到 Sepolia。
+2. Deploy CertificateRegistry：部署，连接账户作为管理员；保存交易哈希。
+3. Verify runtime and save deployment：独立核对链上创建输入和运行字节码，写入 deployment/sepolia.json。
+4. Grant self issuer role：演示账户显式给自己发行权限；管理员默认不是发行人。
+5. Issue synthetic certificate：登记合成样例文件的哈希，期限为七天。
+6. Check original and altered hashes：原件应为 true，篡改件应为 false。
+7. Revoke certificate：撤销证书。
+8. 再次执行第 6 步：原件应变为 false，状态应为 Revoked。
+
+证书 ID 默认 1；若重复发行，要改为事件中对应的新 ID。重复哈希允许独立登记。
+页面遇到错误应保留交易哈希，再检查是否已上链，避免重复部署。
+
+五、Etherscan 验证与最后提交
+
+部署完成后才进行源码验证。可用 Etherscan Verify and Publish 的 Solidity Standard JSON Input：
+文件：deployment/standard-input.json
+编译器：v0.8.28+commit.7893614a
+优化：启用，200 runs
+EVM：Cancun
+合约名：project/contracts/CertificateRegistry.sol:CertificateRegistry
+构造参数：deployment/sepolia.json 的 constructorArgumentsEncoded
+
+也可自行在本地 .env 填写 Etherscan API key 后运行 npm run verify:sepolia；无需把 API key 发给我。
+成功标准是 Etherscan 显示源码验证成功，不是仅打开一个地址页面。
+应保存部署、源码验证和主要交互的真实截图/直达链接，隐藏钱包敏感信息。
+
+本项目已将真实部署和验证信息更新到报告。若今后重新部署，需要更新第 4 章、附录 E、摘要与结论，刷新目录并重新导出 PDF，再运行 npm run package:submission。
+未完成公链步骤时，该命令会拒绝生成 FinalProject 包。仅供准备/检查的命令为：
+npm run package:submission -- --allow-incomplete
+
+最终命名应为 21208162_Liao_Chuyue_CSIT5760_FinalProject.zip。
+不要提交 node_modules、.tools、.git 或填写了密钥的 .env。
+老师指南的最终截止日期是 2026 年 11 月 30 日 23:59 HKT；此前计划的 11 月 26 日是个人目标。
+
+六、答辩应能解释的问题
+
+为什么使用区块链？多个验证者能读取同一公开登记和撤销历史；但链不证明培训真实发生。
+为什么使用哈希？登记固定长度摘要，不保存原文件。哈希可检测字节变化，但不自动提供隐私保护。
+为什么管理员不能直接发行？构造函数只授予 DEFAULT_ADMIN_ROLE，发行还需明确 ISSUER_ROLE。
+谁能撤销？当前管理员，或仍有发行权限的原发行人。另一个发行人无权撤销。
+移除发行人会怎样？阻止其继续发行和以发行人身份撤销，但历史证书不会自动失效，管理员可逐条撤销。
+到期一秒前、到期时、到期后？Valid、Expired、Expired；判断使用 >=，而不是等于。
+撤销后又到期？仍返回 Revoked，因为撤销优先。
+为什么重复哈希可以登记？每次有新 ID，支持不同发行人或不同有效期，旧记录不被覆盖。
+未知 ID？getStatus 返回 Unknown；verifyCertificate 返回 false；getCertificate 抛出 UnknownCertificate。
+怎样避免重入？应用没有外部合约调用、转账或回调入口；不能把这一点推广为任何代码都无漏洞。
+Slither 为什么有 5 条？1 条 Medium 严格相等、4 条 Low 时间戳。逐条解释设计依赖和误报，而不是声称 0 风险。
+剩余风险？管理员信任、丢失最后管理员、发行人不诚实、哈希关联隐私、链时间差异、强制转入 ETH 无法取回。
+如何证明部署与源码一致？固定编译版本/优化/EVM，Standard JSON 重现创建字节码，独立比较公链运行字节码，再完成 Etherscan 验证。
+
+应先亲自运行和阅读合约，再使用这些解释。报告已披露 AI 协助与 OpenZeppelin 依赖，不能把第三方代码当成原创。

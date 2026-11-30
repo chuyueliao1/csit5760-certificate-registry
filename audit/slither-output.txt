@@ -1,0 +1,21 @@
+'C:\Users\Catherine\Documents\VScode\blockchain\IP\csit5760-certificate-registry\.tools\solc-0.8.28.exe --version' running
+'C:\Users\Catherine\Documents\VScode\blockchain\IP\csit5760-certificate-registry\.tools\solc-0.8.28.exe @openzeppelin/=node_modules/@openzeppelin/ contracts/CertificateRegistry.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --optimize --optimize-runs 200 --evm-version cancun --allow-paths .,C:\Users\Catherine\Documents\VScode\blockchain\IP\csit5760-certificate-registry\contracts' running
+
+CertificateRegistry.verifyCertificate(uint256,bytes32) (contracts/CertificateRegistry.sol#94-96) uses a dangerous strict equality:
+	- getStatus(id) == Status.Valid && certificates[id].documentHash == documentHash (contracts/CertificateRegistry.sol#95)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+CertificateRegistry.issueCertificate(bytes32,uint256) (contracts/CertificateRegistry.sol#52-61) uses timestamp for comparisons
+	Dangerous comparisons:
+	- expiresAt <= block.timestamp (contracts/CertificateRegistry.sol#56)
+CertificateRegistry.getCertificate(uint256) (contracts/CertificateRegistry.sol#78-82) uses timestamp for comparisons
+	Dangerous comparisons:
+	- certificate.issuer == address(0) (contracts/CertificateRegistry.sol#80)
+CertificateRegistry.getStatus(uint256) (contracts/CertificateRegistry.sol#85-91) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp >= certificate.expiresAt (contracts/CertificateRegistry.sol#89)
+CertificateRegistry.verifyCertificate(uint256,bytes32) (contracts/CertificateRegistry.sol#94-96) uses timestamp for comparisons
+	Dangerous comparisons:
+	- getStatus(id) == Status.Valid && certificates[id].documentHash == documentHash (contracts/CertificateRegistry.sol#95)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+contracts/CertificateRegistry.sol analyzed (6 contracts with 100 detectors), 5 result(s) found

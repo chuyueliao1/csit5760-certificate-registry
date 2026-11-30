@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-11-30T07:26:36.479Z",
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v22.14.0",
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-network-helpers": "3.0.0",
+    "@nomicfoundation/hardhat-node-test-runner": "3.0.0",
+    "@nomicfoundation/hardhat-viem": "3.0.0",
+    "@types/node": "22.14.0",
+    "adm-zip": "0.5.16",
+    "hardhat": "3.0.0",
+    "solc": "0.8.28",
+    "tsx": "4.20.6",
+    "typescript": "5.8.3",
+    "viem": "2.38.5"
+  },
+  "overrides": {
+    "tsx": "4.20.6",
+    "@nomicfoundation/hardhat-utils": "3.0.0",
+    "@nomicfoundation/hardhat-errors": "3.0.0",
+    "@nomicfoundation/hardhat-zod-utils": "3.0.0"
+  },
+  "runs": [
+    {
+      "name": "compilation",
+      "command": "npx hardhat build",
+      "startedAt": "2026-11-30T07:26:22.752Z",
+      "exitCode": 0
+    },
+    {
+      "name": "tests",
+      "command": "node --import tsx/esm --test tests/CertificateRegistry.ts",
+      "startedAt": "2026-11-30T07:26:24.662Z",
+      "exitCode": 0
+    },
+    {
+      "name": "demo",
+      "command": "npx hardhat run scripts/demo.ts",
+      "startedAt": "2026-11-30T07:26:31.265Z",
+      "exitCode": 0
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "output": "evidence/typecheck.txt"
+    }
+  ],
+  "build": {
+    "generatedAt": "2026-11-30T07:26:31.262Z",
+    "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "cancun",
+    "source": "contracts/CertificateRegistry.sol",
+    "fullyQualifiedName": "project/contracts/CertificateRegistry.sol:CertificateRegistry",
+    "sourceSha256": "e2b4caa91280ca79484ca33c95730d14e15711aa244ad8caad76cb7a2d55d22b",
+    "creationBytecodeSha256": "d6c238f70ee9c70b950b476e8d3cd98c097e22a926d89963af46b2707535b3b3",
+    "creationBytes": 2772,
+    "runtimeBytes": 2439,
+    "standardJsonReproducesArtifact": true,
+    "dependency": "@openzeppelin/contracts@5.4.0"
+  },
+  "sourceSha256": "e2b4caa91280ca79484ca33c95730d14e15711aa244ad8caad76cb7a2d55d22b",
+  "dependencyInventoryUpdatedAt": "2026-11-30T07:47:17.575Z"
+}

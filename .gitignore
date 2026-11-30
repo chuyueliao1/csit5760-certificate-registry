@@ -1,0 +1,26 @@
+# Dependencies and generated output
+node_modules/
+artifacts/
+cache/
+coverage/
+typechain-types/
+dist/
+
+# Local credentials; retain only a credential-free example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local tooling, temporary files and Office lock files
+tmp/
+*.log
+~$*
+.DS_Store
+Thumbs.db
+.tools/
+web/client.bundle.js
+submission/
+report-prepared.docx
+report-prepared.pdf

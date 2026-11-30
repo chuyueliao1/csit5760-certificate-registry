@@ -1,0 +1,197 @@
+TAP version 13
+# Subtest: CertificateRegistry
+    # Subtest: T01 Initial roles and identifier
+    ok 1 - T01 Initial roles and identifier
+      ---
+      duration_ms: 161.5529
+      ...
+    # Subtest: T02 Zero administrator is rejected
+    ok 2 - T02 Zero administrator is rejected
+      ---
+      duration_ms: 23.4227
+      ...
+    # Subtest: T03 Authorized issuance stores exact fields
+    ok 3 - T03 Authorized issuance stores exact fields
+      ---
+      duration_ms: 23.5445
+      ...
+    # Subtest: T04 Issuance event includes all fields
+    ok 4 - T04 Issuance event includes all fields
+      ---
+      duration_ms: 28.5945
+      ...
+    # Subtest: T05 Outsider cannot issue
+    ok 5 - T05 Outsider cannot issue
+      ---
+      duration_ms: 25.7224
+      ...
+    # Subtest: T06 Admin needs explicit issuer permission
+    ok 6 - T06 Admin needs explicit issuer permission
+      ---
+      duration_ms: 22.7206
+      ...
+    # Subtest: T07 Zero file hash is rejected
+    ok 7 - T07 Zero file hash is rejected
+      ---
+      duration_ms: 19.8176
+      ...
+    # Subtest: T08 Past expiry is rejected
+    ok 8 - T08 Past expiry is rejected
+      ---
+      duration_ms: 16.7476
+      ...
+    # Subtest: T09 Expiry equal to transaction timestamp is rejected
+    ok 9 - T09 Expiry equal to transaction timestamp is rejected
+      ---
+      duration_ms: 31.8421
+      ...
+    # Subtest: T10 Original file verifies
+    ok 10 - T10 Original file verifies
+      ---
+      duration_ms: 24.6211
+      ...
+    # Subtest: T11 Altered file fails verification
+    ok 11 - T11 Altered file fails verification
+      ---
+      duration_ms: 16.6098
+      ...
+    # Subtest: T12 Unknown record is not valid
+    ok 12 - T12 Unknown record is not valid
+      ---
+      duration_ms: 31.3993
+      ...
+    # Subtest: T13 Repeated hash produces distinct immutable records
+    ok 13 - T13 Repeated hash produces distinct immutable records
+      ---
+      duration_ms: 36.858
+      ...
+    # Subtest: T14 Original active issuer can revoke
+    ok 14 - T14 Original active issuer can revoke
+      ---
+      duration_ms: 34.8372
+      ...
+    # Subtest: T15 Revocation identifies actor
+    ok 15 - T15 Revocation identifies actor
+      ---
+      duration_ms: 34.0723
+      ...
+    # Subtest: T16 Outsider cannot revoke
+    ok 16 - T16 Outsider cannot revoke
+      ---
+      duration_ms: 26.4557
+      ...
+    # Subtest: T17 Other issuer cannot revoke
+    ok 17 - T17 Other issuer cannot revoke
+      ---
+      duration_ms: 25.8672
+      ...
+    # Subtest: T18 Revoking an absent record fails
+    ok 18 - T18 Revoking an absent record fails
+      ---
+      duration_ms: 28.54
+      ...
+    # Subtest: T19 Repeated revocation fails
+    ok 19 - T19 Repeated revocation fails
+      ---
+      duration_ms: 39.7065
+      ...
+    # Subtest: T20 One second before expiry is valid
+    ok 20 - T20 One second before expiry is valid
+      ---
+      duration_ms: 22.6775
+      ...
+    # Subtest: T21 Exact expiry is invalid
+    ok 21 - T21 Exact expiry is invalid
+      ---
+      duration_ms: 26.9594
+      ...
+    # Subtest: T22 One second after expiry is invalid
+    ok 22 - T22 One second after expiry is invalid
+      ---
+      duration_ms: 37.8263
+      ...
+    # Subtest: T23 Revoked status takes precedence over expiry
+    ok 23 - T23 Revoked status takes precedence over expiry
+      ---
+      duration_ms: 31.2304
+      ...
+    # Subtest: T24 Expired certificates remain revocable
+    ok 24 - T24 Expired certificates remain revocable
+      ---
+      duration_ms: 33.3238
+      ...
+    # Subtest: T25 Issuer removal blocks new issuance
+    ok 25 - T25 Issuer removal blocks new issuance
+      ---
+      duration_ms: 23.6663
+      ...
+    # Subtest: T26 Issuer removal preserves historical validity
+    ok 26 - T26 Issuer removal preserves historical validity
+      ---
+      duration_ms: 25.957
+      ...
+    # Subtest: T27 Removed issuer cannot revoke historical record
+    ok 27 - T27 Removed issuer cannot revoke historical record
+      ---
+      duration_ms: 46.5689
+      ...
+    # Subtest: T28 Outsider cannot grant issuer role
+    ok 28 - T28 Outsider cannot grant issuer role
+      ---
+      duration_ms: 17.6877
+      ...
+    # Subtest: T29 Issuer cannot remove another issuer
+    ok 29 - T29 Issuer cannot remove another issuer
+      ---
+      duration_ms: 18.3328
+      ...
+    # Subtest: T30 Role changes are observable
+    ok 30 - T30 Role changes are observable
+      ---
+      duration_ms: 33.2412
+      ...
+    # Subtest: T31 Maximum expiry is accepted without arithmetic overflow
+    ok 31 - T31 Maximum expiry is accepted without arithmetic overflow
+      ---
+      duration_ms: 19.9005
+      ...
+    # Subtest: T32 Ordinary Ether transfers are rejected
+    ok 32 - T32 Ordinary Ether transfers are rejected
+      ---
+      duration_ms: 20.131
+      ...
+    # Subtest: T33 Read calls do not mutate records or increment IDs
+    ok 33 - T33 Read calls do not mutate records or increment IDs
+      ---
+      duration_ms: 64.8926
+      ...
+    # Subtest: T34 Issuer can renounce its role
+    ok 34 - T34 Issuer can renounce its role
+      ---
+      duration_ms: 38.4366
+      ...
+    # Subtest: T35 Revoking one record does not revoke another
+    ok 35 - T35 Revoking one record does not revoke another
+      ---
+      duration_ms: 52.2556
+      ...
+    # Subtest: T36 Admin can explicitly become issuer
+    ok 36 - T36 Admin can explicitly become issuer
+      ---
+      duration_ms: 34.5363
+      ...
+    1..36
+ok 1 - CertificateRegistry
+  ---
+  duration_ms: 1204.638
+  type: 'suite'
+  ...
+1..1
+# tests 36
+# suites 1
+# pass 36
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5609.83

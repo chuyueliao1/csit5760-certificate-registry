@@ -1,0 +1,168 @@
+{
+  "checkedAt": "2026-11-30T10:24:32.561Z",
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "address": "0xecddc5366678c0bc727ca83637d1e8ea65339927",
+  "deploymentTransactionHash": "0x102da08b128061bd0f1583156aa56a628a86bd20be9a2a2048a5c30f007e5da8",
+  "deploymentBlock": "12242839",
+  "latestObservedBlock": "12242888",
+  "observationBlockTag": "safe",
+  "runtimeMatch": true,
+  "creationInputMatch": true,
+  "originalHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+  "alteredHash": "0xe63870315137cb544d8c9a07193892c805015af7db15ccd33f9e839ac961734a",
+  "events": [
+    {
+      "event": "RoleGranted",
+      "args": {
+        "role": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "account": "0x9efDab826680D081d0bF2361b0Aec49876F9f150",
+        "sender": "0x9efDab826680D081d0bF2361b0Aec49876F9f150"
+      },
+      "transactionHash": "0x102da08b128061bd0f1583156aa56a628a86bd20be9a2a2048a5c30f007e5da8",
+      "blockNumber": "12242839",
+      "logIndex": 632
+    },
+    {
+      "event": "RoleGranted",
+      "args": {
+        "role": "0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+        "account": "0x9efDab826680D081d0bF2361b0Aec49876F9f150",
+        "sender": "0x9efDab826680D081d0bF2361b0Aec49876F9f150"
+      },
+      "transactionHash": "0x7028a35c7f0525b7aa8e1b20ad974edc906b4318a9cae2be3f1bee9da809ffea",
+      "blockNumber": "12242863",
+      "logIndex": 2
+    },
+    {
+      "event": "CertificateIssued",
+      "args": {
+        "id": "1",
+        "issuer": "0x9efDab826680D081d0bF2361b0Aec49876F9f150",
+        "documentHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+        "issuedAt": "1796033448",
+        "expiresAt": "1796638232"
+      },
+      "transactionHash": "0x86c8c9e42f840a9e560dc7782aeaceb396d7a4c9b223623c717d5c7b43a1c48a",
+      "blockNumber": "12242865",
+      "logIndex": 1
+    },
+    {
+      "event": "CertificateRevoked",
+      "args": {
+        "id": "1",
+        "revokedBy": "0x9efDab826680D081d0bF2361b0Aec49876F9f150"
+      },
+      "transactionHash": "0xf36b2953e61887e82372302b84c0302c35e52b12c88b29f8baebc932ec5efefc",
+      "blockNumber": "12242867",
+      "logIndex": 2
+    }
+  ],
+  "interactions": [
+    {
+      "function": "grantRole",
+      "arguments": [
+        "0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+        "0x9efDab826680D081d0bF2361b0Aec49876F9f150"
+      ],
+      "outerTransactionTo": "0xecddc5366678c0bc727ca83637d1e8ea65339927",
+      "directRegistryTransaction": true,
+      "registryEvents": [
+        "RoleGranted"
+      ],
+      "transactionHash": "0x7028a35c7f0525b7aa8e1b20ad974edc906b4318a9cae2be3f1bee9da809ffea",
+      "blockNumber": "12242863",
+      "gasUsed": "133452",
+      "sender": "0x9efdab826680d081d0bf2361b0aec49876f9f150",
+      "status": "success",
+      "explorerUrl": "https://sepolia.etherscan.io/tx/0x7028a35c7f0525b7aa8e1b20ad974edc906b4318a9cae2be3f1bee9da809ffea"
+    },
+    {
+      "function": "wallet-mediated call; identified by registry events",
+      "arguments": [],
+      "outerTransactionTo": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+      "directRegistryTransaction": false,
+      "registryEvents": [
+        "CertificateIssued"
+      ],
+      "transactionHash": "0x86c8c9e42f840a9e560dc7782aeaceb396d7a4c9b223623c717d5c7b43a1c48a",
+      "blockNumber": "12242865",
+      "gasUsed": "698524",
+      "sender": "0x9efdab826680d081d0bf2361b0aec49876f9f150",
+      "status": "success",
+      "explorerUrl": "https://sepolia.etherscan.io/tx/0x86c8c9e42f840a9e560dc7782aeaceb396d7a4c9b223623c717d5c7b43a1c48a"
+    },
+    {
+      "function": "wallet-mediated call; identified by registry events",
+      "arguments": [],
+      "outerTransactionTo": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+      "directRegistryTransaction": false,
+      "registryEvents": [
+        "CertificateRevoked"
+      ],
+      "transactionHash": "0xf36b2953e61887e82372302b84c0302c35e52b12c88b29f8baebc932ec5efefc",
+      "blockNumber": "12242867",
+      "gasUsed": "313664",
+      "sender": "0x9efdab826680d081d0bf2361b0aec49876f9f150",
+      "status": "success",
+      "explorerUrl": "https://sepolia.etherscan.io/tx/0xf36b2953e61887e82372302b84c0302c35e52b12c88b29f8baebc932ec5efefc"
+    }
+  ],
+  "snapshots": [
+    {
+      "phase": "at issuance block",
+      "id": "1",
+      "blockNumber": "12242865",
+      "blockTimestamp": "1796033448",
+      "status": 3,
+      "statusName": "Valid",
+      "originalVerified": true,
+      "alteredVerified": false,
+      "certificate": {
+        "issuer": "0x9efDab826680D081d0bF2361b0Aec49876F9f150",
+        "documentHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+        "issuedAt": "1796033448",
+        "expiresAt": "1796638232",
+        "revoked": false
+      }
+    },
+    {
+      "phase": "at revocation block",
+      "id": "1",
+      "blockNumber": "12242867",
+      "blockTimestamp": "1796033484",
+      "status": 1,
+      "statusName": "Revoked",
+      "originalVerified": false,
+      "alteredVerified": false,
+      "certificate": {
+        "issuer": "0x9efDab826680D081d0bF2361b0Aec49876F9f150",
+        "documentHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+        "issuedAt": "1796033448",
+        "expiresAt": "1796638232",
+        "revoked": true
+      }
+    },
+    {
+      "phase": "latest observed state",
+      "id": "1",
+      "blockNumber": "12242888",
+      "blockTimestamp": "1796033748",
+      "status": 1,
+      "statusName": "Revoked",
+      "originalVerified": false,
+      "alteredVerified": false,
+      "certificate": {
+        "issuer": "0x9efDab826680D081d0bF2361b0Aec49876F9f150",
+        "documentHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+        "issuedAt": "1796033448",
+        "expiresAt": "1796638232",
+        "revoked": true
+      }
+    }
+  ],
+  "historicalReadErrors": [],
+  "workflowComplete": true,
+  "completedCertificateId": "1",
+  "explanation": "Read-only RPC collection. Historical eth_call results are pinned to the actual issuance/revocation blocks; no transaction was signed by this collector."
+}

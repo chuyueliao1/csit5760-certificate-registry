@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-11-30T07:49:43.070Z",
+  "artifactHTTP": 200,
+  "sourceReproduced": true,
+  "encodeHTTP": 200,
+  "encodedGetStatus": "0x5c622a0e0000000000000000000000000000000000000000000000000000000000000001",
+  "crossOriginHTTP": 403,
+  "noTransactionSigned": true
+}

@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-11-30T07:26:36.425Z",
+  "network": "Hardhat local simulation; NOT a public deployment",
+  "chainId": 31337,
+  "address": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+  "originalHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+  "alteredHash": "0xe63870315137cb544d8c9a07193892c805015af7db15ccd33f9e839ac961734a",
+  "originalVerified": true,
+  "alteredVerified": false,
+  "revokedVerified": false,
+  "transactions": [
+    {
+      "label": "grant issuer",
+      "hash": "0x4d14339c0606a3eb2e69c8174e9312fd3f8aa4ac064a0b5f80e8962806f0d59c",
+      "block": "2",
+      "gasUsed": "51432",
+      "status": "success"
+    },
+    {
+      "label": "issue certificate",
+      "hash": "0x07ae782c0eaa7aad862c692422582c234001d69a47ab9139f6f95e0f65421642",
+      "block": "3",
+      "gasUsed": "123013",
+      "status": "success"
+    },
+    {
+      "label": "revoke certificate",
+      "hash": "0x2b506d10bfa2938d03e539d46cd0fe1e261a828e841f0b93e8772376c694e654",
+      "block": "4",
+      "gasUsed": "52286",
+      "status": "success"
+    }
+  ]
+}

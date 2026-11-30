@@ -1,0 +1,2 @@
+Command: npm run typecheck
+Exit code: 0

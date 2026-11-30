@@ -1,0 +1,41 @@
+[
+  {
+    "label": "RoleGranted",
+    "transactionHash": "0x7028a35c7f0525b7aa8e1b20ad974edc906b4318a9cae2be3f1bee9da809ffea",
+    "blockNumber": "12242863",
+    "gasUsed": "133452",
+    "status": "success",
+    "outerTransactionTo": "0xecddc5366678c0bc727ca83637d1e8ea65339927",
+    "registryEvents": [
+      "RoleGranted"
+    ],
+    "directRegistryTransaction": true,
+    "collectionMethod": "Read-only RPC; successful receipt and registry-address logs checked"
+  },
+  {
+    "label": "CertificateIssued",
+    "transactionHash": "0x86c8c9e42f840a9e560dc7782aeaceb396d7a4c9b223623c717d5c7b43a1c48a",
+    "blockNumber": "12242865",
+    "gasUsed": "698524",
+    "status": "success",
+    "outerTransactionTo": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+    "registryEvents": [
+      "CertificateIssued"
+    ],
+    "directRegistryTransaction": false,
+    "collectionMethod": "Read-only RPC; successful receipt and registry-address logs checked"
+  },
+  {
+    "label": "CertificateRevoked",
+    "transactionHash": "0xf36b2953e61887e82372302b84c0302c35e52b12c88b29f8baebc932ec5efefc",
+    "blockNumber": "12242867",
+    "gasUsed": "313664",
+    "status": "success",
+    "outerTransactionTo": "0xdb9b1e94b5b69df7e401ddbede43491141047db3",
+    "registryEvents": [
+      "CertificateRevoked"
+    ],
+    "directRegistryTransaction": false,
+    "collectionMethod": "Read-only RPC; successful receipt and registry-address logs checked"
+  }
+]

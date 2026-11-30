@@ -1,0 +1,44 @@
+{
+  "name": "csit5760-certificate-registry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Certificate issuance, revocation and expiry verification for CSIT5760",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "hardhat build",
+    "pretest": "hardhat build",
+    "test": "node --import tsx/esm --test tests/CertificateRegistry.ts",
+    "typecheck": "tsc --noEmit",
+    "demo": "hardhat run scripts/demo.ts",
+    "hash": "node scripts/hash-file.mjs",
+    "deploy:sepolia": "node --env-file-if-exists=.env scripts/deploy.mjs",
+    "verify:sepolia": "node --env-file-if-exists=.env scripts/verify-deployment.mjs",
+    "evidence": "node scripts/collect-evidence.mjs",
+    "wallet": "node --env-file-if-exists=.env scripts/wallet-server.mjs",
+    "package:submission": "node scripts/package-submission.mjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-network-helpers": "3.0.0",
+    "@nomicfoundation/hardhat-node-test-runner": "3.0.0",
+    "@nomicfoundation/hardhat-viem": "3.0.0",
+    "@types/node": "22.14.0",
+    "adm-zip": "0.5.16",
+    "hardhat": "3.0.0",
+    "solc": "0.8.28",
+    "tsx": "4.20.6",
+    "typescript": "5.8.3",
+    "viem": "2.38.5"
+  },
+  "overrides": {
+    "tsx": "4.20.6",
+    "@nomicfoundation/hardhat-utils": "3.0.0",
+    "@nomicfoundation/hardhat-errors": "3.0.0",
+    "@nomicfoundation/hardhat-zod-utils": "3.0.0"
+  }
+}

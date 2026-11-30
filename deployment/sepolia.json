@@ -1,0 +1,44 @@
+{
+  "contract": "CertificateRegistry",
+  "network": "Sepolia",
+  "chainId": 11155111,
+  "address": "0xecddc5366678c0bc727ca83637d1e8ea65339927",
+  "deployer": "0x9efdab826680d081d0bf2361b0aec49876f9f150",
+  "constructorArguments": [
+    "0x9efdab826680d081d0bf2361b0aec49876f9f150"
+  ],
+  "constructorArgumentsEncoded": "0000000000000000000000009efdab826680d081d0bf2361b0aec49876f9f150",
+  "transactionHash": "0x102da08b128061bd0f1583156aa56a628a86bd20be9a2a2048a5c30f007e5da8",
+  "blockNumber": "12242839",
+  "deployedAt": "2026-11-30T10:05:24.000Z",
+  "tool": "MetaMask via local wallet helper",
+  "build": {
+    "generatedAt": "2026-11-30T07:49:13.100Z",
+    "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "cancun",
+    "source": "contracts/CertificateRegistry.sol",
+    "fullyQualifiedName": "project/contracts/CertificateRegistry.sol:CertificateRegistry",
+    "sourceSha256": "e2b4caa91280ca79484ca33c95730d14e15711aa244ad8caad76cb7a2d55d22b",
+    "creationBytecodeSha256": "d6c238f70ee9c70b950b476e8d3cd98c097e22a926d89963af46b2707535b3b3",
+    "creationBytes": 2772,
+    "runtimeBytes": 2439,
+    "standardJsonReproducesArtifact": true,
+    "dependency": "@openzeppelin/contracts@5.4.0"
+  },
+  "runtimeMatch": true,
+  "independentRpcChecked": true,
+  "explorerUrl": "https://sepolia.etherscan.io/address/0xecddc5366678c0bc727ca83637d1e8ea65339927#code",
+  "verification": {
+    "status": "verified",
+    "checkedAt": "2026-11-30T10:23:53.242251+00:00",
+    "method": "Manual Etherscan Standard JSON upload; user-provided success screenshot visually inspected",
+    "result": "Successfully generated matching Bytecode and ABI for Contract Address",
+    "contractAddressShown": "0xecddc5366678c0bc727ca83637d1e8ea65339927",
+    "evidence": "deployment/etherscan-verification-evidence.json",
+    "independentPublicPageFetched": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-11-29T11:33:09.074793+00:00",
+  "tool": "Slither",
+  "version": "0.11.3",
+  "command": [
+    "C:\\Users\\Catherine\\Documents\\VScode\\blockchain\\IP\\csit5760-certificate-registry\\.tools\\audit-venv\\Scripts\\slither.exe",
+    "contracts/CertificateRegistry.sol",
+    "--compile-force-framework",
+    "solc",
+    "--solc",
+    "C:\\Users\\Catherine\\Documents\\VScode\\blockchain\\IP\\csit5760-certificate-registry\\.tools\\solc-0.8.28.exe",
+    "--solc-remaps",
+    "@openzeppelin/=node_modules/@openzeppelin/",
+    "--solc-args",
+    "--optimize --optimize-runs 200 --evm-version cancun",
+    "--filter-paths",
+    "node_modules",
+    "--exclude-dependencies",
+    "--json",
+    "audit/slither.json"
+  ],
+  "exitCode": 4294967295,
+  "sourceSha256": "e2b4caa91280ca79484ca33c95730d14e15711aa244ad8caad76cb7a2d55d22b",
+  "compilerSha256": "76a71001309810aafd0462d9b2f2612bf19b89550c866140edca26e533de06bc",
+  "success": true,
+  "findings": [
+    {
+      "check": "incorrect-equality",
+      "impact": "Medium",
+      "confidence": "High",
+      "description": "CertificateRegistry.verifyCertificate(uint256,bytes32) (contracts/CertificateRegistry.sol#94-96) uses a dangerous strict equality:\n\t- getStatus(id) == Status.Valid && certificates[id].documentHash == documentHash (contracts/CertificateRegistry.sol#95)\n"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "CertificateRegistry.verifyCertificate(uint256,bytes32) (contracts/CertificateRegistry.sol#94-96) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- getStatus(id) == Status.Valid && certificates[id].documentHash == documentHash (contracts/CertificateRegistry.sol#95)\n"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "CertificateRegistry.getCertificate(uint256) (contracts/CertificateRegistry.sol#78-82) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- certificate.issuer == address(0) (contracts/CertificateRegistry.sol#80)\n"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "CertificateRegistry.issueCertificate(bytes32,uint256) (contracts/CertificateRegistry.sol#52-61) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- expiresAt <= block.timestamp (contracts/CertificateRegistry.sol#56)\n"
+    },
+    {
+      "check": "timestamp",
+      "impact": "Low",
+      "confidence": "Medium",
+      "description": "CertificateRegistry.getStatus(uint256) (contracts/CertificateRegistry.sol#85-91) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- block.timestamp >= certificate.expiresAt (contracts/CertificateRegistry.sol#89)\n"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Certificate Registry Wallet Helper</title>
+<style>body{font:16px/1.55 system-ui;max-width:900px;margin:36px auto;padding:0 22px;color:#182738;background:#f7f9fc}h1{font-size:28px}h2{font-size:21px;margin-top:28px}button,input{font:inherit;padding:10px 14px;margin:5px 4px 5px 0;border:1px solid #aebdce;border-radius:7px}button{background:#124e86;color:white;cursor:pointer}button:disabled{opacity:.5;cursor:wait}input{width:min(95%,620px);background:white}pre{background:#fff;padding:18px;border:1px solid #d6dee8;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}small{color:#526479}label{display:block}p{margin:10px 0}</style>
+<h1>Certificate Registry Wallet Helper</h1>
+<p>Sepolia only. Each write opens a MetaMask confirmation. This helper never asks for a private key or recovery phrase.</p>
+<button id="connect">1. Connect MetaMask</button><pre id="account">Wallet not connected</pre>
+<h2>Deploy the tested contract</h2><p>The connected account becomes administrator. Deploy once, then save its public receipt.</p>
+<button id="deploy">2. Deploy CertificateRegistry</button>
+<label>Deployment transaction hash (also usable after a page reload)<input id="deployHash" placeholder="0x…"></label>
+<button id="save">3. Verify runtime and save deployment</button>
+<h2>Demonstrate the public workflow</h2>
+<label>Registry address<input id="address" placeholder="Filled after deployment"></label>
+<p>For this single-wallet demonstration, explicitly grant your own account the issuer role. Production roles can be separate accounts.</p>
+<button id="grant">4. Grant self issuer role</button><button id="issue">5. Issue synthetic certificate</button>
+<label>Certificate ID<input id="id" type="number" min="1" value="1"></label>
+<button id="verify">6. Check original and altered hashes</button><button id="revoke">7. Revoke certificate</button>
+<p><small>After revocation, run step 6 again. Original-file verification must become false. Issuance uses a seven-day expiry; precise expiry boundaries are covered by local automated tests.</small></p>
+<h2>Result</h2><pre id="result" aria-live="polite">Ready</pre>
+<script>
+let account, artifact;
+const $ = id => document.getElementById(id);
+const print = value => $('result').textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+async function api(url, body) {
+  const response = await fetch(url, body === undefined ? {} : { method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body) });
+  const value = await response.json(); if (!response.ok) throw new Error(value.error); return value;
+}
+async function chain() {
+  if (!window.ethereum) throw new Error('Open this page in Chrome/Edge with MetaMask installed.');
+  if (!account) throw new Error('Connect the wallet first.');
+  if (await ethereum.request({method:'eth_chainId'}) !== '0xaa36a7') throw new Error('Select Ethereum Sepolia in MetaMask.');
+}
+async function receipt(hash) {
+  for (let i=0;i<120;i++) { const r=await ethereum.request({method:'eth_getTransactionReceipt',params:[hash]}); if(r){if(r.status!=='0x1')throw new Error('Transaction reverted: '+hash);return r;} await new Promise(r=>setTimeout(r,3000)); }
+  throw new Error('Still pending. Keep the transaction hash and retry later.');
+}
+async function encode(name,args){ return (await api('/api/encode',{name,args})).data; }
+async function write(name,args,label) {
+  await chain(); const to=$('address').value.trim(); if(!/^0x[0-9a-fA-F]{40}$/.test(to))throw new Error('Enter the registry address.');
+  const data=await encode(name,args); const tx=await ethereum.request({method:'eth_sendTransaction',params:[{from:account,to,data,value:'0x0'}]});
+  print('Waiting for '+label+': '+tx); await receipt(tx);
+  await api('/api/record-interaction',{transactionHash:tx,label}); print({label,transactionHash:tx,status:'success'});
+}
+async function read(name,args) {
+  await chain(); const data=await encode(name,args); const result=await ethereum.request({method:'eth_call',params:[{to:$('address').value.trim(),data},'latest']});
+  return (await api('/api/decode',{name,data:result})).value;
+}
+function action(id, fn) { $(id).onclick=async()=>{ const buttons=[...document.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);try{await fn();}catch(e){print(e.message);}finally{buttons.forEach(b=>b.disabled=false);} }; }
+action('connect',async()=>{
+  if(!window.ethereum)throw new Error('Install MetaMask from its official website, then reload this page.');
+  [account]=await ethereum.request({method:'eth_requestAccounts'});
+  if(await ethereum.request({method:'eth_chainId'})!=='0xaa36a7')await ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0xaa36a7'}]});
+  await chain(); const balance=await ethereum.request({method:'eth_getBalance',params:[account,'latest']});
+  $('account').textContent=account+'\nSepolia balance: '+(Number(BigInt(balance))/1e18)+' test ETH'; print('Connected to Sepolia.');
+});
+action('deploy',async()=>{
+  await chain(); const data=artifact.bytecode+account.slice(2).toLowerCase().padStart(64,'0');
+  const tx=await ethereum.request({method:'eth_sendTransaction',params:[{from:account,data,value:'0x0'}]});
+  $('deployHash').value=tx; print('Waiting for deployment: '+tx); const r=await receipt(tx); $('address').value=r.contractAddress;
+  print({transactionHash:tx,address:r.contractAddress,next:'Click Verify runtime and save deployment.'});
+});
+action('save',async()=>{await chain();const record=await api('/api/record-deployment',{transactionHash:$('deployHash').value.trim(),account});$('address').value=record.address;print(record);});
+action('grant',()=>write('grantRole',[artifact.issuerRole,account],'grant issuer'));
+action('issue',async()=>{ const expiry=String(Math.floor(Date.now()/1000)+7*86400);await write('issueCertificate',[artifact.originalHash,expiry],'issue synthetic certificate'); });
+action('verify',async()=>{const id=$('id').value;print({id,status:['Unknown','Revoked','Expired','Valid'][Number(await read('getStatus',[id]))],originalVerified:await read('verifyCertificate',[id,artifact.originalHash]),alteredVerified:await read('verifyCertificate',[id,artifact.alteredHash]),record:await read('getCertificate',[id])});});
+action('revoke',()=>write('revokeCertificate',[$('id').value],'revoke certificate'));
+api('/api/artifact').then(v=>artifact=v).catch(e=>print(e.message));
+api('/api/deployment').then(v=>{if(v){$('address').value=v.address;$('deployHash').value=v.transactionHash;}});
+window.ethereum?.on('accountsChanged',()=>{account=undefined;$('account').textContent='Account changed. Reconnect before signing.';});
+</script></html>

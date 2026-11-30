@@ -1,0 +1,527 @@
+{
+  "generatedAt": "2026-11-30T07:26:30.252Z",
+  "framework": "Hardhat 3 / node:test / viem",
+  "network": "local EDR simulation (not Sepolia)",
+  "tests": [
+    {
+      "id": "T01",
+      "category": "deployment",
+      "purpose": "Initial roles and identifier",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Read admin/issuer roles and nextId.",
+      "expected": "Admin holds DEFAULT_ADMIN_ROLE but is not implicitly an issuer; nextId=1.",
+      "started": "2026-11-30T07:26:29.048Z",
+      "actual": {
+        "admin": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+        "adminIsIssuer": false,
+        "nextId": "1"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T02",
+      "category": "negative",
+      "purpose": "Zero administrator is rejected",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Deploy with zero address.",
+      "expected": "ZeroAdmin revert.",
+      "started": "2026-11-30T07:26:29.209Z",
+      "actual": {
+        "revert": "ZeroAdmin"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T03",
+      "category": "positive",
+      "purpose": "Authorized issuance stores exact fields",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issuer registers original hash.",
+      "expected": "Issuer, hash, block time and expiry match; not revoked; nextId=2.",
+      "started": "2026-11-30T07:26:29.233Z",
+      "actual": {
+        "issuer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "documentHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+        "issuedAt": "1796023590",
+        "expiresAt": "1796027189",
+        "revoked": false,
+        "transaction": "0x8ca8ef562e52b652bce9617d819cfa2ce98807376159d95b1d8b2af7ca38f0a3",
+        "nextId": "2"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T04",
+      "category": "event",
+      "purpose": "Issuance event includes all fields",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Inspect CertificateIssued log.",
+      "expected": "ID, issuer, hash, issue timestamp and expiry are exact.",
+      "started": "2026-11-30T07:26:29.257Z",
+      "actual": {
+        "id": "1",
+        "issuer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "documentHash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+        "issuedAt": "1796023590",
+        "expiresAt": "1796027189"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T05",
+      "category": "authorization",
+      "purpose": "Outsider cannot issue",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Outsider invokes issuance.",
+      "expected": "AccessControlUnauthorizedAccount; ID and state unchanged.",
+      "started": "2026-11-30T07:26:29.285Z",
+      "actual": {
+        "revert": "AccessControlUnauthorizedAccount"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T06",
+      "category": "authorization",
+      "purpose": "Admin needs explicit issuer permission",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Unprivileged-for-issuance admin tries to issue.",
+      "expected": "AccessControlUnauthorizedAccount.",
+      "started": "2026-11-30T07:26:29.311Z",
+      "actual": {
+        "revert": "AccessControlUnauthorizedAccount"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T07",
+      "category": "negative",
+      "purpose": "Zero file hash is rejected",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Authorized issuer submits bytes32(0).",
+      "expected": "EmptyHash; no ID consumed.",
+      "started": "2026-11-30T07:26:29.334Z",
+      "actual": {
+        "revert": "EmptyHash"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T08",
+      "category": "boundary",
+      "purpose": "Past expiry is rejected",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issue with expiry in the past.",
+      "expected": "InvalidExpiry.",
+      "started": "2026-11-30T07:26:29.354Z",
+      "actual": {
+        "revert": "InvalidExpiry"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T09",
+      "category": "boundary",
+      "purpose": "Expiry equal to transaction timestamp is rejected",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Set next block time and submit equal expiry with explicit gas.",
+      "expected": "Transaction reverts; nextId remains 1.",
+      "started": "2026-11-30T07:26:29.371Z",
+      "actual": {
+        "timestamp": "1796023609",
+        "revert": "InvalidExpiry",
+        "nextId": "1",
+        "status": "Unknown"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "category": "positive",
+      "purpose": "Original file verifies",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issue then verify original hash.",
+      "expected": "Status Valid and verification true.",
+      "started": "2026-11-30T07:26:29.403Z",
+      "actual": {
+        "status": "Valid",
+        "verified": true,
+        "hash": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "category": "integrity",
+      "purpose": "Altered file fails verification",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Hash both synthetic files and check changed hash.",
+      "expected": "Different bytes produce mismatching hash and false.",
+      "started": "2026-11-30T07:26:29.427Z",
+      "actual": {
+        "original": "0x4e50843683ed7fbe81bbac00948905368f6d5cd6067ba8a8d6563f36fd730d3c",
+        "altered": "0xe63870315137cb544d8c9a07193892c805015af7db15ccd33f9e839ac961734a",
+        "verified": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "category": "negative",
+      "purpose": "Unknown record is not valid",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Query ID 0, 999 and max uint256.",
+      "expected": "All Unknown, all verification false; getCertificate reverts.",
+      "started": "2026-11-30T07:26:29.444Z",
+      "actual": {
+        "ids": [
+          "0",
+          "999",
+          "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+        ],
+        "status": "Unknown"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T13",
+      "category": "state",
+      "purpose": "Repeated hash produces distinct immutable records",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issue identical hash twice with distinct expiries.",
+      "expected": "IDs 1 and 2 exist independently; first record unchanged.",
+      "started": "2026-11-30T07:26:29.476Z",
+      "actual": {
+        "distinctIds": [
+          1,
+          2
+        ],
+        "firstUnchanged": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T14",
+      "category": "positive",
+      "purpose": "Original active issuer can revoke",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issue then revoke as original issuer.",
+      "expected": "Revoked flag and status; verification false; original fields preserved.",
+      "started": "2026-11-30T07:26:29.512Z",
+      "actual": {
+        "status": "Revoked",
+        "verified": false,
+        "immutableFieldsPreserved": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T15",
+      "category": "event",
+      "purpose": "Revocation identifies actor",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Admin revokes and inspect CertificateRevoked.",
+      "expected": "ID=1 and revokedBy=admin.",
+      "started": "2026-11-30T07:26:29.547Z",
+      "actual": {
+        "id": "1",
+        "revokedBy": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T16",
+      "category": "authorization",
+      "purpose": "Outsider cannot revoke",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Outsider revokes a valid certificate.",
+      "expected": "UnauthorizedRevoker; certificate stays Valid.",
+      "started": "2026-11-30T07:26:29.582Z",
+      "actual": {
+        "revert": "UnauthorizedRevoker"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T17",
+      "category": "authorization",
+      "purpose": "Other issuer cannot revoke",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Another authorized issuer revokes record 1.",
+      "expected": "UnauthorizedRevoker.",
+      "started": "2026-11-30T07:26:29.608Z",
+      "actual": {
+        "revert": "UnauthorizedRevoker"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T18",
+      "category": "negative",
+      "purpose": "Revoking an absent record fails",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Admin revokes ID 0 and 999.",
+      "expected": "UnknownCertificate for both.",
+      "started": "2026-11-30T07:26:29.634Z",
+      "actual": {
+        "revert": "UnknownCertificate"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T19",
+      "category": "state",
+      "purpose": "Repeated revocation fails",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Revoke twice as authorized issuer.",
+      "expected": "CertificateAlreadyRevoked; flag stays true.",
+      "started": "2026-11-30T07:26:29.663Z",
+      "actual": {
+        "revert": "CertificateAlreadyRevoked"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T20",
+      "category": "boundary",
+      "purpose": "One second before expiry is valid",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Advance chain to expiresAt-1.",
+      "expected": "Valid and verification true.",
+      "started": "2026-11-30T07:26:29.702Z",
+      "actual": {
+        "timestamp": "1796027188",
+        "expiry": "1796027189",
+        "status": "Valid"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T21",
+      "category": "boundary",
+      "purpose": "Exact expiry is invalid",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Advance chain to expiresAt.",
+      "expected": "Expired and verification false.",
+      "started": "2026-11-30T07:26:29.725Z",
+      "actual": {
+        "timestamp": "1796027189",
+        "status": "Expired"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T22",
+      "category": "boundary",
+      "purpose": "One second after expiry is invalid",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Advance chain to expiresAt+1.",
+      "expected": "Expired; stored revocation flag remains false.",
+      "started": "2026-11-30T07:26:29.752Z",
+      "actual": {
+        "status": "Expired",
+        "noKeeperTransaction": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T23",
+      "category": "state",
+      "purpose": "Revoked status takes precedence over expiry",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Revoke then advance beyond expiry.",
+      "expected": "Revoked, not Expired.",
+      "started": "2026-11-30T07:26:29.790Z",
+      "actual": {
+        "status": "Revoked"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T24",
+      "category": "state",
+      "purpose": "Expired certificates remain revocable",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Expire then revoke as administrator.",
+      "expected": "Expired transitions to Revoked.",
+      "started": "2026-11-30T07:26:29.821Z",
+      "actual": {
+        "status": "Revoked"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T25",
+      "category": "authorization",
+      "purpose": "Issuer removal blocks new issuance",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Admin removes issuer role; issuer tries new issuance.",
+      "expected": "AccessControlUnauthorizedAccount.",
+      "started": "2026-11-30T07:26:29.855Z",
+      "actual": {
+        "revert": "AccessControlUnauthorizedAccount"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T26",
+      "category": "state",
+      "purpose": "Issuer removal preserves historical validity",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issue, remove role, verify old record.",
+      "expected": "Record remains Valid and authentic to stored bytes.",
+      "started": "2026-11-30T07:26:29.879Z",
+      "actual": {
+        "historicalCertificateValid": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T27",
+      "category": "authorization",
+      "purpose": "Removed issuer cannot revoke historical record",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Remove role after issuance; try issuer and admin revocation.",
+      "expected": "Issuer rejected; administrator can still revoke.",
+      "started": "2026-11-30T07:26:29.905Z",
+      "actual": {
+        "formerIssuerRejected": true,
+        "administratorRevoked": true
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T28",
+      "category": "authorization",
+      "purpose": "Outsider cannot grant issuer role",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Outsider grants itself issuer role.",
+      "expected": "AccessControlUnauthorizedAccount and no privilege gained.",
+      "started": "2026-11-30T07:26:29.951Z",
+      "actual": {
+        "revert": "AccessControlUnauthorizedAccount"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T29",
+      "category": "authorization",
+      "purpose": "Issuer cannot remove another issuer",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issuer attempts role administration.",
+      "expected": "AccessControlUnauthorizedAccount.",
+      "started": "2026-11-30T07:26:29.969Z",
+      "actual": {
+        "revert": "AccessControlUnauthorizedAccount"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T30",
+      "category": "event",
+      "purpose": "Role changes are observable",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Grant issuer role to outsider then revoke it.",
+      "expected": "RoleGranted and RoleRevoked events identify account and sender.",
+      "started": "2026-11-30T07:26:29.987Z",
+      "actual": {
+        "grant": {
+          "role": "0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+          "account": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+        },
+        "revoke": {
+          "role": "0x114e74f6ea3bd819998f78687bfcb11b140da08e9b7d222fa9c1f1ba1f2aa122",
+          "account": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+          "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+        }
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T31",
+      "category": "boundary",
+      "purpose": "Maximum expiry is accepted without arithmetic overflow",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issue with max uint256 expiry.",
+      "expected": "Stored expiry exact and status Valid.",
+      "started": "2026-11-30T07:26:30.021Z",
+      "actual": {
+        "expiry": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+        "status": "Valid"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T32",
+      "category": "Ether",
+      "purpose": "Ordinary Ether transfers are rejected",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Send 1 wei to registry with explicit gas.",
+      "expected": "Missing receive/fallback revert and unchanged registry balance.",
+      "started": "2026-11-30T07:26:30.041Z",
+      "actual": {
+        "revert": "no fallback nor receive function",
+        "contractBalance": "0"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T33",
+      "category": "state",
+      "purpose": "Read calls do not mutate records or increment IDs",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Read all query functions repeatedly.",
+      "expected": "Record and nextId unchanged.",
+      "started": "2026-11-30T07:26:30.061Z",
+      "actual": {
+        "unchanged": true,
+        "nextId": "2"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T34",
+      "category": "authorization",
+      "purpose": "Issuer can renounce its role",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issuer renounces its role then attempts issuance.",
+      "expected": "Role false and issuance rejected.",
+      "started": "2026-11-30T07:26:30.126Z",
+      "actual": {
+        "revert": "AccessControlUnauthorizedAccount"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T35",
+      "category": "state",
+      "purpose": "Revoking one record does not revoke another",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Issue same file twice and revoke ID 1.",
+      "expected": "ID 1 Revoked; ID 2 Valid.",
+      "started": "2026-11-30T07:26:30.164Z",
+      "actual": {
+        "first": "Revoked",
+        "second": "Valid"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T36",
+      "category": "authorization",
+      "purpose": "Admin can explicitly become issuer",
+      "preconditions": "Fresh registry; admin and two authorized issuers; separate outsider; synthetic file hashes.",
+      "steps": "Admin grants itself ISSUER_ROLE then issues.",
+      "expected": "Issuance succeeds with admin as recorded issuer.",
+      "started": "2026-11-30T07:26:30.217Z",
+      "actual": {
+        "explicitGrantRequired": true,
+        "issuer": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266"
+      },
+      "status": "PASS"
+    }
+  ],
+  "passed": 36,
+  "failed": 0
+}

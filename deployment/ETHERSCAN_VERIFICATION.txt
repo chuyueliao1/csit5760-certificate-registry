@@ -1,0 +1,25 @@
+Etherscan verification for the deployed CSIT5760 CertificateRegistry
+
+Contract: 0xecddc5366678c0bc727ca83637d1e8ea65339927
+Network: Ethereum Sepolia (11155111)
+Contract page:
+https://sepolia.etherscan.io/address/0xecddc5366678c0bc727ca83637d1e8ea65339927#code
+
+Open Verify and Publish / contract verification, then use:
+Compiler type: Solidity (Standard-Json-Input)
+Compiler version: v0.8.28+commit.7893614a
+Source license: MIT (the source SPDX identifier is MIT)
+Input file: standard-input.json in this same deployment directory
+Contract name: project/contracts/CertificateRegistry.sol:CertificateRegistry
+Optimizer: enabled, 200 runs (already embedded in Standard JSON)
+EVM: cancun (already embedded in Standard JSON)
+Constructor ABI-encoded argument without 0x:
+0000000000000000000000009efdab826680d081d0bf2361b0aec49876f9f150
+
+The file reproduces the deployed creation bytecode exactly. Do not edit or flatten it.
+No external library addresses are needed; AccessControl is compiled into the contract.
+Successful verification must be confirmed on the address #code page, not assumed from submission of the form.
+Do not include passwords, wallet keys or API keys in the source upload.
+
+Optional API route: configure ETHERSCAN_API_KEY locally, then npm run verify:sepolia.
+There is no need to send any API key to the assistant.

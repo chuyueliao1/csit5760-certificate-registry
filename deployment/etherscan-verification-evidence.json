@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-11-30T10:23:53.242251+00:00",
+  "network": "Sepolia",
+  "address": "0xecddc5366678c0bc727ca83637d1e8ea65339927",
+  "evidenceType": "User-provided Etherscan verification success screenshot, visually inspected in chat",
+  "visibleHeading": "Verify & Publish Contract Source Code",
+  "visibleResult": "Successfully generated matching Bytecode and ABI for Contract Address",
+  "visibleContractAddress": "0xecddc5366678c0bc727ca83637d1e8ea65339927",
+  "userConfirmedVerificationSuccess": true,
+  "sourceFile": "deployment/standard-input.json",
+  "compiler": "v0.8.28+commit.7893614a",
+  "directCodeUrl": "https://sepolia.etherscan.io/address/0xecddc5366678c0bc727ca83637d1e8ea65339927#code",
+  "limitation": "Automated public-page retrieval returned HTTP 403; successful verification is evidenced by the user-provided Etherscan result screenshot, not an independently downloaded explorer page. The screenshot itself is retained in the conversation; no reconstructed screenshot is presented as an original image."
+}

@@ -1,0 +1,113 @@
+{
+  "course": "CSIT5760",
+  "studentId": "21208162",
+  "basis": "Supplied Individual Project Guidelines and Final Project Report Template",
+  "items": [
+    {
+      "requirement": "Solidity 0.8.x and meaningful contract workflow",
+      "status": "complete",
+      "evidence": [
+        "contracts/CertificateRegistry.sol",
+        "report.pdf chapters 2-3"
+      ]
+    },
+    {
+      "requirement": "Role checks, input validation and significant events",
+      "status": "complete",
+      "evidence": [
+        "tests/CertificateRegistry.ts",
+        "evidence/test-cases.csv"
+      ]
+    },
+    {
+      "requirement": "Positive, negative, boundary, repeated-operation, authorization and event tests",
+      "status": "complete",
+      "evidence": [
+        "evidence/tests.txt",
+        "evidence/test-results.json",
+        "evidence/test-cases.csv"
+      ]
+    },
+    {
+      "requirement": "Ordinary Ether handling and state preservation",
+      "status": "complete",
+      "evidence": [
+        "T32",
+        "T13",
+        "T19",
+        "T33",
+        "audit/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "requirement": "Reproducible environment, exact compiler and optimizer",
+      "status": "complete",
+      "evidence": [
+        "package-lock.json",
+        "hardhat.config.ts",
+        "evidence/build-manifest.json",
+        "evidence/environment.json"
+      ]
+    },
+    {
+      "requirement": "Static analysis and interpreted findings",
+      "status": "complete",
+      "evidence": [
+        "audit/slither.json",
+        "audit/slither-output.txt",
+        "audit/run-manifest.json",
+        "audit/SECURITY_REVIEW.md"
+      ]
+    },
+    {
+      "requirement": "Public Sepolia deployment and direct explorer evidence",
+      "status": "complete",
+      "evidence": [
+        "deployment/sepolia.json",
+        "deployment/sepolia-public-evidence.json"
+      ]
+    },
+    {
+      "requirement": "Verified Etherscan source matching submitted build",
+      "status": "complete",
+      "evidence": [
+        "deployment/etherscan-verification-evidence.json",
+        "deployment/standard-input.json",
+        "https://sepolia.etherscan.io/address/0xecddc5366678c0bc727ca83637d1e8ea65339927#code"
+      ]
+    },
+    {
+      "requirement": "Seven report chapters, 150-250 word abstract, references and appendices",
+      "status": "complete",
+      "evidence": [
+        "report.docx",
+        "report.pdf"
+      ]
+    },
+    {
+      "requirement": "README installation, tests, roles, deployment and limitations",
+      "status": "complete",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    {
+      "requirement": "No secrets or dependency directories in submission",
+      "status": "enforced by packaging allowlist",
+      "evidence": [
+        ".gitignore",
+        ".env.example",
+        "scripts/package-submission.mjs"
+      ]
+    },
+    {
+      "requirement": "Third-party and AI acknowledgement, student understanding",
+      "status": "acknowledgements complete; understanding requires student review",
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md",
+        "README.md",
+        "docs/项目运行与答辩说明.txt"
+      ]
+    }
+  ]
+}
