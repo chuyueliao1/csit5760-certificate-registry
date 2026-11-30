@@ -1,13 +1,13 @@
 {
   "pdf": "report.pdf",
-  "pdfSha256": "4d1fc5f1179d8cce40395ebcdfe9fb816b6609fc19263b591fc46d97b07622fc",
+  "pdfSha256": "d33971d62537b7fc9503a7456228ad588a9280b7e57f57a2146986b563cd0c39",
   "pages": 20,
   "letterGeometry": true,
   "placeholderTextAbsent": true,
   "bodyProseNotItalic": true,
-  "renderDirectory": "C:\\Users\\Catherine\\Documents\\VScode\\blockchain\\IP\\tmp\\report\\final-v4",
+  "renderDirectory": "C:\\Users\\Catherine\\Documents\\VScode\\blockchain\\IP\\tmp\\report\\final-v5",
   "visualInspectionComplete": true,
-  "reviewedAt": "2026-11-30T10:36:21.315683+00:00",
+  "reviewedAt": "2026-11-30T10:55:01.385623+00:00",
   "inspectedPages": [
     1,
     2,
@@ -30,6 +30,6 @@
     19,
     20
   ],
-  "reviewResult": "All 20 pages visually reviewed. Final pages 6-8 inspected directly; page 1 was inspected in final-v2 and is pixel-identical; all other final pages are pixel-identical to inspected final-v1 pages. No clipping, overlap, missing glyphs or truncated rows; repeated table headers, exact public records and refreshed TOC checked.",
+  "reviewResult": "All 20 pages visually reviewed. Final-v5 page 1 inspected directly after adding the complete external repository hyperlink; pages 2-20 are pixel-identical to visually approved final-v4 pages. PDF hyperlink URI independently inspected and matches the complete public GitHub address. No clipping, overlap, missing glyphs or truncated rows.",
   "wordNativeFieldRefresh": true
 }
