@@ -36,8 +36,24 @@ const basename = `21208162_Liao_Chuyue_CSIT5760_${prepared ? 'Prepared' : 'Final
 const zip = new AdmZip();
 const manifest = [];
 const files = ['README.md', 'THIRD_PARTY_NOTICES.md', 'package.json', 'package-lock.json', 'hardhat.config.ts',
-  'tsconfig.json', '.env.example', '.gitignore', '.gitattributes', pdf, report?.report].filter(Boolean);
-const directories = ['contracts', 'tests', 'scripts', 'web', 'examples', 'deployment', 'audit', 'evidence', 'docs'];
+  'tsconfig.json', '.env.example', '.gitignore', '.gitattributes', pdf,
+  // Include only the scripts needed by the documented build, test, audit and deployment workflows.
+  'scripts/collect-evidence.mjs', 'scripts/collect-public-evidence.mjs', 'scripts/demo.ts',
+  'scripts/deploy.mjs', 'scripts/export-build.mjs', 'scripts/hash-file.mjs',
+  'scripts/package-submission.mjs', 'scripts/run-audit.py', 'scripts/setup-audit.ps1',
+  'scripts/verify-deployment.mjs', 'scripts/wallet-server.mjs',
+  // One deployment record, complete public workflow evidence and exact verification input.
+  'deployment/CertificateRegistry.abi.json', 'deployment/ETHERSCAN_VERIFICATION.txt',
+  'deployment/etherscan-verification-evidence.json', 'deployment/sepolia-interactions.json',
+  'deployment/sepolia-public-evidence.json', 'deployment/sepolia.json', 'deployment/standard-input.json',
+  // Retain reproducible results and the metadata used by this packager's readiness checks.
+  'evidence/build-manifest.json', 'evidence/compilation.txt', 'evidence/demo.txt',
+  'evidence/environment.json', 'evidence/local-demo.json', 'evidence/report-manifest.json',
+  'evidence/report-qa.json', 'evidence/test-cases.csv', 'evidence/test-results.json',
+  'evidence/tests.txt', 'evidence/typecheck.txt'];
+// Word copies, embedded-figure exports, study notes, cache-repair utilities and preparation checks
+// remain in the working repository but are not final coursework deliverables.
+const directories = ['contracts', 'tests', 'web', 'examples', 'audit'];
 async function walk(directory) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     const file = path.posix.join(directory, entry.name);
